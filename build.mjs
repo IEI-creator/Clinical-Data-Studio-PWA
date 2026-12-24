@@ -1,9 +1,11 @@
+import {execFileSync} from 'node:child_process';
 import {cp, mkdir, readdir, readFile, writeFile, rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 const pkg='node_modules/pdfjs-dist';
 await rm('dist',{recursive:true,force:true});
 await cp('site','dist',{recursive:true});
+execFileSync('python3',['ontology_build.py','dist/ontology-data.js'],{stdio:'inherit'});
 await mkdir('dist/vendor',{recursive:true});
 for(const f of ['pdf.mjs','pdf.worker.mjs'])await cp(join(pkg,'legacy/build',f),join('dist/vendor',f));
 for(const d of ['cmaps','standard_fonts','wasm','iccs','LICENSE'])await cp(join(pkg,d),join('dist/vendor',d),{recursive:true});
